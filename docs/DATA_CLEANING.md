@@ -2,7 +2,7 @@
 
 Source: English-Nuer-Dinka Parallel Corpus by Tajnaam, CC BY-NC 4.0, Hugging Face revision `28db28e6b554975aad147c85655ddd82a4cb4ba4`, 499,880 rows with the fields `english`, `nuer`, `din`.
 
-The Nuer and Dinka references are very probably machine generated (see `proof/02-dataset-facts.txt`); this is not confirmed by the dataset author. Cleaning removes broken rows; it cannot turn the references into human translations.
+The Nuer and Dinka references in the corpus are machine-generated, as confirmed by the dataset author (the loop analysis is in `proof/02-dataset-facts.txt`). The BLEU and chrF scores therefore measure agreement with machine translations, not with human references, and say little about real translation quality. Cleaning removes broken rows; it cannot turn the references into human translations.
 
 The same code (`data_prep/corpus.py`, standard library only) runs locally, in the tests and in the Glue Python shell job.
 

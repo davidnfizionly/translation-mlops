@@ -15,7 +15,7 @@ const result = page.getByTestId('result');
 
 await page.goto('http://127.0.0.1:5173/');
 await page.getByText('Tajnaam').first().waitFor();
-await page.getByText('very probably machine generated').first().waitFor();
+await page.getByText('machine-generated, as confirmed by the dataset').first().waitFor();
 await page.getByText('not reliable translations').waitFor();
 await page.getByText('The fine-tuned model is not published').waitFor();
 log('attribution, licenses and reference warning shown');

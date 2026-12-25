@@ -54,9 +54,9 @@ function Warning() {
   return (
     <div className="rounded-xl border-2 border-amber-700 bg-amber-50 p-5 text-lg text-slate-900" role="note">
       <p>
-        <strong>Read before using any output.</strong> The dataset references are very probably machine generated (not
-        confirmed by the dataset author). BLEU and chrF measure agreement with those references, not the real quality for a
-        Dinka or Nuer speaker. The results are measured on a test split from the same corpus and do not generalize to
+        <strong>Read before using any output.</strong> The dataset references are machine-generated, as confirmed by the dataset
+        author. BLEU and chrF measure agreement with machine translations, not the real quality for a Dinka or Nuer
+        speaker. The results are measured on a test split from the same corpus and do not generalize to
         real-world sentences. No speaker has reviewed these outputs: they are not reliable translations and must not be
         used for health, legal or safety information.
       </p>
@@ -218,7 +218,7 @@ function Evaluation({ evaluation }) {
       <p className="text-base text-slate-700">
         {metrics.test_rows} held-out test sentences per direction, same decoding for both models (beam {metrics.decoding.num_beams},
         at most {metrics.decoding.max_new_tokens} new tokens, {metrics.decoding.dtype}). sacreBLEU signatures: BLEU {metrics.signatures.bleu};
-        chrF {metrics.signatures.chrf}. Scores measure agreement with very probably machine-generated references.
+        chrF {metrics.signatures.chrf}. Scores measure agreement with machine-generated references, as confirmed by the dataset author.
       </p>
       <div className="my-4 flex gap-3" role="group" aria-label="Sample direction">
         {Object.entries(DIRECTIONS).map(([d, name]) => (

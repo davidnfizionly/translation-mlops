@@ -27,7 +27,7 @@ Real problems, root causes and fixes, written as they occur.
 - Root cause: the token had been pasted four times into the token file (148 characters instead of 37), found by checking the length and the repetition without printing the token. The 403 came from the dataset access not yet being granted to the account.
 - Fix: the token file was rewritten with one paste (length checked), and access to the gated dataset was granted on the dataset page. The download then succeeded.
 
-## 2026-10-18 - The corpus is very probably machine translated
+## 2026-10-18 - The corpus is machine-generated, as confirmed by the dataset author
 
 - What happened: inspection showed looping output in 7.3% of the Dinka rows (1.3% Nuer, 0.1% English), encyclopedic English source sentences, and full three-way coverage of 499,880 rows. The card does not state how the translations were made; the same publisher's health dataset states that it used Google Translate.
 - Consequence: fine-tuning on this corpus teaches the model to imitate the system that produced it, and BLEU and chrF on a held-out split measure agreement with that system, not with human translation. This is stated with every metric.
@@ -103,3 +103,7 @@ Real problems, root causes and fixes, written as they occur.
 - What happened: a dry run of the pre-push hook on the full history refused the push. It read `+@pytest.fixture` in diffs as an e-mail address, and it found the attribution-trailer keyword in the devlog and in the hook test proof, where it only described a hook test case.
 - Root cause: the e-mail pattern accepted a local part made of the diff's leading `+` alone; the keyword check does not distinguish a description from a real trailer.
 - Fix: the e-mail pattern now needs a letter or digit before `@` (tested: a real address is still caught, decorators are not). The two descriptions were reworded to "attribution trailer" in every commit with `git filter-branch` before any push (nothing had been pushed); the dry run then passed.
+
+## 2026-12-25 - Dataset author confirmed machine-generated references
+
+- 25 December 2026: the dataset author confirmed by LinkedIn message that the Nuer and Dinka references are machine-generated.
